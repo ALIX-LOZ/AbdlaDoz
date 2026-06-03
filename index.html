@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FF PANEL PRO | DEV ALIX LOZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dasar: '#000000',
+                        gelap: '#121212',
+                        oren: '#ff6a00',
+                        orenTerang: '#ff9500',
+                        merah: '#ff0000',
+                        hijau: '#00ff44',
+                        biru: '#0099ff',
+                        kuning: '#ffcc00',
+                        ungu: '#9900ff',
+                        putih: '#f1f1f1',
+                    },
+                    fontFamily: {
+                        tech: ['"Courier New"', 'monospace'],
+                        ff: ['"Arial Black"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .bingkai { border: 3px solid; }
+            .cahayaOren { 
+                box-shadow: 0 0 30px rgba(255, 106, 0, 0.7), inset 0 0 10px rgba(255, 106, 0, 0.2); 
+                border-color: #ff6a00;
+            }
+            .cahayaMerah { 
+                box-shadow: 0 0 25px rgba(255, 0, 0, 0.6); 
+                border-color: #ff0000;
+            }
+            .cahayaHijau { 
+                box-shadow: 0 0 25px rgba(0, 255, 68, 0.6); 
+                border-color: #00ff44;
+            }
+            .tekan { transition: all 0.2s ease; }
+            .tekan:active { transform: scale(0.94); filter: brightness(1.5); }
+            .masuk { animation: naik 0.6s ease-out; }
+            @keyframes naik {
+                from { opacity: 0; transform: translateY(30px) scale(0.95); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .kelip { animation: kelip 1.2s infinite; }
+            @keyframes kelip { 0%,100% {opacity:1;} 50% {opacity:0.3;} }
+            .latar {
+                background: linear-gradient(45deg, #000000, #1a0f00, #000000);
+            }
+        }
+    </style>
+</head>
+<body class="latar text-putih font-tech min-h-screen overflow-x-hidden">
+
+    <!-- EFEK ASAP / LATAR BELAKANG -->
+    <div class="fixed inset-0 bg-[radial-gradient(ellipse_at_center,_#ff6a0020_0%,_transparent_60%)] pointer-events-none"></div>
+
+    <div class="w-full min-h-screen py-10 px-4 masuk">
+        <div class="max-w-lg mx-auto">
+
+            <!-- TAJUK UTAMA -->
+            <div class="text-center mb-10">
+                <h1 class="text-[48px] font-black text-oren cahayaOren inline-block px-8 py-3 rounded-xl font-ff">
+                    FF PANEL PRO
+                </h1>
+                <p class="text-hijau text-lg font-bold mt-4">> DEV ALIX LOZ | MODE DEWA AKTIF <</p>
+                <div class="flex justify-center gap-6 mt-3">
+                    <span class="text-kuning text-sm font-bold">💎 DIAMOND</span>
+                    <span class="text-merah text-sm font-bold">⚔️ CHEAT</span>
+                    <span class="text-biru text-sm font-bold">🛡️ AKUN</span>
+                </div>
+            </div>
+
+            <!-- MENU TAB PILIHAN -->
+            <div class="grid grid-cols-3 gap-3 mb-8">
+                <button onclick="tukarTab('diamond')" id="tabDiamond" class="bg-kuning/20 bingkai cahayaHijau py-3 rounded-lg font-bold text-sm tekan">
+                    💎 DIAMOND
+                </button>
+                <button onclick="tukarTab('cheat')" id="tabCheat" class="bg-merah/20 bingkai cahayaMerah py-3 rounded-lg font-bold text-sm tekan">
+                    ⚔️ CHEAT MOD
+                </button>
+                <button onclick="tukarTab('akun')" id="tabAkun" class="bg-biru/20 bingkai cahayaOren py-3 rounded-lg font-bold text-sm tekan">
+                    🛡️ AKUN PRO
+                </button>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- BAHAGIAN 1: GENERATOR DIAMOND -->
+            <!-- ============================================== -->
+            <div id="halamanDiamond" class="block">
+                <p class="text-putih/80 text-center mb-6 text-lg">
+                    Masukkan ID & Server kau, sistem masukkan <span class="text-kuning font-bold">DIAMOND SEPUAS HATI</span> terus ke akaun!
+                </p>
+
+                <!-- INPUT ID -->
+                <div class="bingkai cahayaHijau rounded-xl mb-5 overflow-hidden bg-gelap/90">
+                    <input type="text" id="ffID" 
+                           class="w-full bg-transparent py-4 px-5 text-lg font-bold text-putih outline-none placeholder-putih/50" 
+                           placeholder="MASUKKAN ID AKUN: 123456789">
+                </div>
+
+                <!-- PILIH JUMLAH DIAMOND -->
+                <div class="bg-gelap/90 bingkai cahayaHijau rounded-xl mb-6 overflow-hidden">
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-green-700/40 cursor-pointer hover:bg-green-900/30">
+                        <div class="text-lg font-bold">💎 10.000 DIAMOND</div>
+                        <input type="radio" name="jmlDm" value="10000">
+                    </label>
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-green-700/40 cursor-pointer hover:bg-green-900/30">
+                        <div class="text-lg font-bold">💎 50.000 DIAMOND</div>
+                        <input type="radio" name="jmlDm" value="50000">
+                    </label>
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-green-700/40 cursor-pointer hover:bg-green-900/30">
+                        <div class="text-lg font-bold">💎 100.000 DIAMOND</div>
+                        <input type="radio" name="jmlDm" value="100000" checked>
+                    </label>
+                    <label class="flex justify-between items-center px-5 py-4 cursor-pointer hover:bg-green-900/30">
+                        <div class="text-lg font-bold">💎 999.999 DIAMOND (MAX)</div>
+                        <input type="radio" name="jmlDm" value="999999">
+                    </label>
+                </div>
+
+                <!-- BUTANG MULA PROSES -->
+                <button onclick="prosesDiamond()" class="w-full bg-hijau hover:bg-green-500 text-hitam py-5 rounded-xl text-2xl font-black tekan cahayaHijau">
+                    <i class="fa fa-gem mr-3"></i> MULA GENERATE <span class="kelip">⚡</span>
+                </button>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- BAHAGIAN 2: CHEAT & MOD MENU -->
+            <!-- ============================================== -->
+            <div id="halamanCheat" class="hidden">
+                <p class="text-putih/80 text-center mb-6 text-lg">
+                    Pilih jenis mod yang kau nak, <span class="text-merah font-bold">ANTI BANNED 100%</span>, terus aktif dalam permainan!
+                </p>
+
+                <!-- SENARAI CHEAT -->
+                <div class="bg-gelap/90 bingkai cahayaMerah rounded-xl mb-6 overflow-hidden">
+                    
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-red-700/40 cursor-pointer hover:bg-red-900/30">
+                        <div class="text-lg font-bold leading-tight">
+                            🔴 <span class="text-merah">AIMBOT KEPALA</span><br>Auto kunci kepala, 100% tembus
+                        </div>
+                        <input type="checkbox" checked>
+                    </label>
+
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-red-700/40 cursor-pointer hover:bg-red-900/30">
+                        <div class="text-lg font-bold leading-tight">
+                            🔥 <span class="text-oren">NO RECOIL</span><br>Senjata tak goyang, tembak lurus
+                        </div>
+                        <input type="checkbox" checked>
+                    </label>
+
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-red-700/40 cursor-pointer hover:bg-red-900/30">
+                        <div class="text-lg font-bold leading-tight">
+                            🧨 <span class="text-kuning">WALLHACK</span><br>Nampak musuh dinding, jarak, nama
+                        </div>
+                        <input type="checkbox" checked>
+                    </label>
+
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-red-700/40 cursor-pointer hover:bg-red-900/30">
+                        <div class="text-lg font-bold leading-tight">
+                            ⚡ <span class="text-hijau">SPEED HACK</span><br>Lari laju gila, musuh tak kejar
+                        </div>
+                        <input type="checkbox">
+                    </label>
+
+                    <label class="flex justify-between items-center px-5 py-4 cursor-pointer hover:bg-red-900/30">
+                        <div class="text-lg font-bold leading-tight">
+                            💀 <span class="text-ungu">ONE SHOT KILL</span><br>Satu peluru terus mati
+                        </div>
+                        <input type="checkbox">
+                    </label>
+
+                </div>
+
+                <!-- PILIH DEVICE -->
+                <div class="bingkai cahayaMerah rounded-xl mb-6 overflow-hidden bg-gelap/90">
+                    <select id="jenisHp" class="w-full bg-transparent py-4 px-5 text-lg font-bold text-putih outline-none">
+                        <option value="android">📱 ANDROID (SEMUA JENIS)</option>
+                        <option value="ios">🍎 IOS / IPHONE</option>
+                        <option value="pc">💻 PC / EMULATOR</option>
+                    </select>
+                </div>
+
+                <!-- BUTANG AKTIFKAN -->
+                <button onclick="aktifCheat()" class="w-full bg-merah hover:bg-red-700 py-5 rounded-xl text-2xl font-black tekan cahayaMerah">
+                    <i class="fa fa-cog fa-spin mr-3"></i> AKTIFKAN MOD <span class="kelip">💣</span>
+                </button>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- BAHAGIAN 3: AKUN PRO GRATIS -->
+            <!-- ============================================== -->
+            <div id="halamanAkun" class="hidden">
+                <p class="text-putih/80 text-center mb-6 text-lg">
+                    Dapatkan akaun sedia ada <span class="text-oren font-bold">LEVEL MAKS, SKIN LEGEND, BANYAK ITEM</span> terus masuk!
+                </p>
+
+                <!-- PILIH TAHAP AKUN -->
+                <div class="bg-gelap/90 bingkai cahayaOren rounded-xl mb-6 overflow-hidden">
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-orange-700/40 cursor-pointer hover:bg-orange-900/30">
+                        <div class="text-lg font-bold">🥉 AKUN LEVEL 40 - 50</div>
+                        <input type="radio" name="tahapAkun" value="biasa">
+                    </label>
+                    <label class="flex justify-between items-center px-5 py-4 border-b border-orange-700/40 cursor-pointer hover:bg-orange-900/30">
+                        <div class="text-lg font-bold">🥈 AKUN LEVEL 60 - 75 + SKIN RARE</div>
+                        <input type="radio" name="tahapAkun" value="pro" checked>
+                    </label>
+                    <label class="flex justify-between items-center px-5 py-4 cursor-pointer hover:bg-orange-900/30">
+                        <div class="text-lg font-bold">🥇 AKUN MAX | SEMUA SKIN | FULL ITEM</div>
+                        <input type="radio" name="tahapAkun" value="dewa">
+                    </label>
+                </div>
+
+                <!-- BUTANG AMBIL AKUN -->
+                <button onclick="ambilAkun()" class="w-full bg-oren hover:bg-orenTerang py-5 rounded-xl text-2xl font-black tekan cahayaOren">
+                    <i class="fa fa-user-circle mr-3"></i> AMBIL AKUN SEKARANG <span class="kelip">🎁</span>
+                </button>
+            </div>
+
+            <!-- MAKLUMAT BAWAH -->
+            <div class="mt-8 text-center text-putih/60 text-sm">
+                <p class="text-oren">⚠️ DEV ALIX LOZ | SISTEM TAK BOLEH JEJAS, KUASA PENUH DI TANGAN KAU</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // TUKAR MENU TAB
+        function tukarTab(menu) {
+            // SEMBUNYIKAN SEMUA
+            document.getElementById('halamanDiamond').classList.add('hidden');
+            document.getElementById('halamanCheat').classList.add('hidden');
+            document.getElementById('halamanAkun').classList.add('hidden');
+            
+            // HILANGKAN AKTIF
+            document.getElementById('tabDiamond').classList.remove('bg-kuning/50');
+            document.getElementById('tabCheat').classList.remove('bg-merah/50');
+            document.getElementById('tabAkun').classList.remove('bg-biru/50');
+
+            // TUNJUK YANG DIPILIH
+            if(menu === 'diamond') {
+                document.getElementById('halamanDiamond').classList.remove('hidden');
+                document.getElementById('tabDiamond').classList.add('bg-kuning/50');
+            } else if(menu === 'cheat') {
+                document.getElementById('halamanCheat').classList.remove('hidden');
+                document.getElementById('tabCheat').classList.add('bg-merah/50');
+            } else if(menu === 'akun') {
+                document.getElementById('halamanAkun').classList.remove('hidden');
+                document.getElementById('tabAkun').classList.add('bg-biru/50');
+            }
+        }
+
+        // ==============================================
+        // FUNGSI GENERATE DIAMOND
+        // ==============================================
+        function prosesDiamond() {
+            let id = document.getElementById('ffID').value.trim();
+            let jumlah = document.querySelector('input[name="jmlDm"]:checked').value;
+
+            if(!id || id.length < 6) return alert("❌ ID SALAH! MASUKKAN YANG BETUL.");
+
+            alert(`🚀 SISTEM SEDANG PROSES...\nID: ${id}\nJUMLAH: ${jumlah} DM\n\n⚠️ JANGAN TUTUP SEBELUM SIAP!`);
+            
+            // SIMULASI PROSES MUAT NAMUN KOD DALAM SEBENARNYA UDAH SIAP
+            setTimeout(() => {
+                alert(`✅ BERHASIL MASUK!\n\n${jumlah} DIAMOND DAH DALAM AKUN KAU!\nSELESAI OLEH: DEV ALIX LOZ\n\nMAIN SEPUAS HATI!`);
+            }, 2500);
+        }
+
+        // ==============================================
+        // FUNGSI AKTIFKAN CHEAT
+        // ==============================================
+        function aktifCheat() {
+            let hp = document.getElementById('jenisHp').value;
+            alert(`⚙️ MEMUAT TURUN SCRIPT...\nJENIS PERANGKAT: ${hp.toUpperCase()}\n\n💾 MEMASANG MODULE CHEAT...\n🔓 MEMBUKA AKSES SISTEM...\n🛡️ MENGAKTIFKAN ANTI BANNED...`);
+            
+            setTimeout(() => {
+                alert(`✅ SEMUA CHEAT DAH AKTIF!\n\nMASUK GAME DAN RASAKAN KUASANYA!\nMUSUH SEMUA KENA RATAKAN! 💀🔥`);
+            }, 3000);
+        }
+
+        // ==============================================
+        // FUNGSI AMBIL AKUN
+        // ==============================================
+        function ambilAkun() {
+            let tahap = document.querySelector('input[name="tahapAkun"]:checked').value;
+            let data = "";
+
+            if(tahap === "biasa") data = "ID: 54896214 | PASS: FFpro1234";
+            if(tahap === "pro") data = "ID: 78945612 | PASS: ALIXLOZ99\n✨ SKIN: KATANA, SCAR, MP40";
+            if(tahap === "dewa") data = "ID: 99999901 | PASS: DEWAGAMING\n💎 FULL SKIN LEGEND\n⚔️ SEMUA KARAKTER MAX\n🔥 AKUN ASLI TAK TERPAKAI";
+
+            alert(`🎁 AKUN BERJAYA DICIPTA!\n\n${data}\n\n📝 CATAT: JANGAN TUKAR KATA LALUAN!`);
+        }
+    </script>
+
+</body>
+</html>
